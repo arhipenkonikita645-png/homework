@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет - 7Г Класс{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-green-400 mb-2">Личный кабинет ученика</h1>
+    <p class="text-gray-300">Добро пожаловать, {{ session.full_name }}!</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <!-- Статистика -->
+    <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-green-500">
+        <h3 class="text-xl font-bold mb-4 text-green-300">Моя статистика</h3>
+        <div class="space-y-3">
+            <div class="flex justify-between">
+                <span class="text-gray-300">Домашних заданий на сегодня:</span>
+                <span class="text-cyan-400 font-bold" id="today-hw-count">0</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-300">Уроков сегодня:</span>
+                <span class="text-cyan-400 font-bold" id="today-lessons-count">0</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-300">Активных объявлений:</span>
+                <span class="text-cyan-400 font-bold" id="announcements-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Быстрый доступ -->
+    <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-cyan-500">
+        <h3 class="text-xl font-bold mb-4 text-cyan-300">Быстрый доступ</h3>
+        <div class="space-y-3">
+            <a href="#today" class="block w-full bg-cyan-600 hover:bg-cyan-700 text-white text-center py-2 px-4 rounded transition duration-200">
+                Расписание на сегодня
+            </a>
+            <a href="#homework" class="block w-full bg-purple-600 hover:bg-purple-700 text-white text-center py-2 px-4 rounded transition duration-200">
+                Все домашние задания
+            </a>
+            <a href="#announcements" class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2 px-4 rounded transition duration-200">
+                Важные объявления
+            </a>
+        </div>
+    </div>
+
+    <!-- Информация -->
+    <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-purple-500">
+        <h3 class="text-xl font-bold mb-4 text-purple-300">Мой профиль</h3>
+        <div class="space-y-2">
+            <p><span class="text-gray-400">ФИО:</span> {{ session.full_name }}</p>
+            <p><span class="text-gray-400">Логин:</span> {{ session.username }}</p>
+            <p><span class="text-gray-400">Роль:</span> Ученик</p>
+            <p><span class="text-gray-400">Класс:</span> 7Г</p>
+            <div class="mt-4">
+                <a href="/profile" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-200 inline-block">
+                    ✏️ Редактировать профиль
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Остальной контент как в index.html -->
+<section id="today-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-cyan-400 border-b-2 border-cyan-500 pb-2">Сегодня</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-cyan-500">
+            <h3 class="text-xl font-bold mb-4 text-cyan-300">Расписание на <span id="today-day"></span></h3>
+            <div id="today-schedule" class="space-y-3">
+                <div class="text-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-500 mx-auto"></div>
+                    <p class="mt-2 text-gray-400">Загрузка расписания...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-purple-500">
+            <h3 class="text-xl font-bold mb-4 text-purple-300">Домашние задания на сегодня</h3>
+            <div id="today-homework" class="space-y-3">
+                <div class="text-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto"></div>
+                    <p class="mt-2 text-gray-400">Загрузка заданий...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Добавляем раздел объявлений -->
+<section id="announcements-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-blue-400 border-b-2 border-blue-500 pb-2">Объявления</h2>
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div id="announcements-content">
+            <div class="text-center py-8">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"></div>
+                <p class="mt-4 text-gray-400">Загрузка объявлений...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Остальные разделы -->
+<section id="schedule-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-cyan-400 border-b-2 border-cyan-500 pb-2">Расписание на неделю</h2>
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div id="schedule-content">
+            <div class="text-center py-8">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-cyan-500 mx-auto"></div>
+                <p class="mt-4 text-gray-400">Загрузка расписания...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="homework-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-purple-400 border-b-2 border-purple-500 pb-2">Все домашние задания</h2>
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div id="homework-content">
+            <div class="text-center py-8">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-500 mx-auto"></div>
+                <p class="mt-4 text-gray-400">Загрузка заданий...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Обновляем статистику после загрузки данных
+    document.addEventListener('DOMContentLoaded', function() {
+        // Ждем загрузки данных и обновляем счетчики
+        setTimeout(() => {
+            const todayHw = document.getElementById('today-homework').querySelectorAll('.homework-card').length;
+            const todayLessons = document.getElementById('today-schedule').querySelectorAll('.lesson-item').length;
+            const announcements = document.getElementById('announcements-content').querySelectorAll('.announcement-card').length;
+            
+            document.getElementById('today-hw-count').textContent = todayHw;
+            document.getElementById('today-lessons-count').textContent = todayLessons;
+            document.getElementById('announcements-count').textContent = announcements;
+        }, 1000);
+    });
+</script>
+{% endblock %}

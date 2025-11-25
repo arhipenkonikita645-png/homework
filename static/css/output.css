@@ -1,0 +1,32 @@
+/*! tailwindcss v3.3.0 | MIT License | https://tailwindcss.com*/
+*, ::after, ::before {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb
+}
+
+::after, ::before {
+    --tw-content: ''
+}
+
+html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+    font-family: Inter, sans-serif;
+    font-feature-settings: normal;
+    font-variation-settings: normal
+}
+
+body {
+    margin: 0;
+    line-height: inherit
+}
+
+/* Добавьте полный скомпилированный CSS */
+/* Полный код слишком длинный для вставки, но вы можете: */
+/* 1. Использовать CDN способ выше (рекомендуется) */
+/* 2. Скомпилировать онлайн на https://play.tailwindcss.com/ */

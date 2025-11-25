@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Заголовок и приветствие -->
+<section class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+        Добро пожаловать в 7Г класс!
+    </h1>
+    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Информационный портал для учеников и родителей. Здесь вы найдете расписание уроков, домашние задания и важные объявления.
+    </p>
+</section>
+
+<!-- Раздел "Сегодня" -->
+<section id="today-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-cyan-400 border-b-2 border-cyan-500 pb-2">Сегодня</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Расписание на сегодня -->
+        <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-cyan-500">
+            <h3 class="text-xl font-bold mb-4 text-cyan-300">Расписание на <span id="today-day"></span></h3>
+            <div id="today-schedule" class="space-y-3">
+                <div class="text-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-500 mx-auto"></div>
+                    <p class="mt-2 text-gray-400">Загрузка расписания...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Домашние задания на сегодня -->
+        <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-purple-500">
+            <h3 class="text-xl font-bold mb-4 text-purple-300">Домашние задания на сегодня</h3>
+            <div id="today-homework" class="space-y-3">
+                <div class="text-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto"></div>
+                    <p class="mt-2 text-gray-400">Загрузка заданий...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Раздел "Объявления" -->
+<section id="announcements-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-blue-400 border-b-2 border-blue-500 pb-2">Объявления</h2>
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div id="announcements-content">
+            <div class="text-center py-8">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"></div>
+                <p class="mt-4 text-gray-400">Загрузка объявлений...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Раздел "Расписание" -->
+<section id="schedule-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-cyan-400 border-b-2 border-cyan-500 pb-2">Расписание на неделю</h2>
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div id="schedule-content">
+            <div class="text-center py-8">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-cyan-500 mx-auto"></div>
+                <p class="mt-4 text-gray-400">Загрузка расписания...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Раздел "Домашние задания" -->
+<section id="homework-section" class="mb-12">
+    <h2 class="text-3xl font-bold mb-6 text-purple-400 border-b-2 border-purple-500 pb-2">Все домашние задания</h2>
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div id="homework-content">
+            <div class="text-center py-8">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-500 mx-auto"></div>
+                <p class="mt-4 text-gray-400">Загрузка заданий...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Информация для входа -->
+<section id="login-info" class="mb-12 mt-12 bg-yellow-900/20 border border-yellow-500 rounded-xl p-6">
+    <h2 class="text-2xl font-bold mb-4 text-yellow-400">Вход в систему</h2>
+    <p class="text-gray-300 mb-4">
+        Для доступа к личному кабинету и дополнительным функциям необходимо войти в систему.
+    </p>
+    <div class="bg-gray-800 p-4 rounded-lg">
+        <h3 class="text-lg font-bold mb-2 text-cyan-400">Как получить доступ:</h3>
+        <ol class="list-decimal list-inside space-y-2 text-gray-300">
+            <li>Нажмите кнопку "Вход в систему" в верхнем меню</li>
+            <li>Введите логин и пароль, выданные администратором</li>
+            <li>После входа вы получите доступ к личному кабинету</li>
+        </ol>
+        <div class="mt-4">
+            <a href="/login" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-200 inline-block">
+                🔐 Войти в систему
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,554 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель - 7Г Класс{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+        <div>
+            <h1 class="text-3xl font-bold text-cyan-400 mb-2">Админ-панель</h1>
+            <p class="text-gray-300">Управление расписанием, заданиями и пользователями</p>
+        </div>
+        <div class="flex space-x-3 mt-4 md:mt-0">
+            <a href="/" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                На главную
+            </a>
+            <a href="/logout" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                Выйти
+            </a>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-gradient-to-br from-cyan-900 to-cyan-700 rounded-xl p-4 shadow-lg border-l-4 border-cyan-400">
+            <div class="flex items-center">
+                <div class="bg-cyan-500 rounded-lg p-3 mr-4">
+                    <span class="text-2xl">📚</span>
+                </div>
+                <div>
+                    <p class="text-cyan-200 text-sm">Уроков в расписании</p>
+                    <p class="text-white text-2xl font-bold">{{ schedule|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-900 to-purple-700 rounded-xl p-4 shadow-lg border-l-4 border-purple-400">
+            <div class="flex items-center">
+                <div class="bg-purple-500 rounded-lg p-3 mr-4">
+                    <span class="text-2xl">📝</span>
+                </div>
+                <div>
+                    <p class="text-purple-200 text-sm">Активных заданий</p>
+                    <p class="text-white text-2xl font-bold">{{ homework|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-900 to-blue-700 rounded-xl p-4 shadow-lg border-l-4 border-blue-400">
+            <div class="flex items-center">
+                <div class="bg-blue-500 rounded-lg p-3 mr-4">
+                    <span class="text-2xl">📢</span>
+                </div>
+                <div>
+                    <p class="text-blue-200 text-sm">Объявлений</p>
+                    <p class="text-white text-2xl font-bold">{{ announcements|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-green-900 to-green-700 rounded-xl p-4 shadow-lg border-l-4 border-green-400">
+            <div class="flex items-center">
+                <div class="bg-green-500 rounded-lg p-3 mr-4">
+                    <span class="text-2xl">👥</span>
+                </div>
+                <div>
+                    <p class="text-green-200 text-sm">Всего пользователей</p>
+                    <p class="text-white text-2xl font-bold">{{ students|length + teachers|length }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+    <!-- Управление расписанием -->
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-cyan-500">
+        <div class="flex items-center mb-6">
+            <div class="bg-cyan-500 rounded-lg p-2 mr-3">
+                <span class="text-xl">📅</span>
+            </div>
+            <h2 class="text-2xl font-bold text-cyan-300">Управление расписанием</h2>
+        </div>
+        
+        <!-- Форма добавления расписания -->
+        <div class="mb-6 p-4 bg-gray-700 rounded-lg border border-gray-600">
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">➕</span> Добавить урок
+            </h3>
+            <form id="add-schedule-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">День недели</label>
+                        <select name="day_of_week" required class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-white transition duration-200">
+                            <option value="">Выберите день</option>
+                            <option value="Понедельник">Понедельник</option>
+                            <option value="Вторник">Вторник</option>
+                            <option value="Среда">Среда</option>
+                            <option value="Четверг">Четверг</option>
+                            <option value="Пятница">Пятница</option>
+                            <option value="Суббота">Суббота</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Время</label>
+                        <input type="text" name="time" placeholder="08:30" required 
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-white transition duration-200">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Предмет</label>
+                    <input type="text" name="subject" placeholder="Математика" required 
+                           class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-white transition duration-200">
+                </div>
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Кабинет (необязательно)</label>
+                    <input type="text" name="room" placeholder="201" 
+                           class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-white transition duration-200">
+                </div>
+                <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105 shadow-lg">
+                    ➕ Добавить урок
+                </button>
+            </form>
+        </div>
+        
+        <!-- Список расписания -->
+        <div>
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">📋</span> Текущее расписание
+                <span class="ml-2 bg-cyan-500 text-white text-sm px-2 py-1 rounded-full">{{ schedule|length }}</span>
+            </h3>
+            <div id="schedule-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                {% for item in schedule %}
+                <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 hover:border-cyan-500 transition duration-200 group" data-id="{{ item.id }}">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-1">
+                                <span class="bg-cyan-500 text-white text-sm px-2 py-1 rounded mr-3">{{ item.day_of_week }}</span>
+                                <span class="bg-purple-500 text-white text-sm px-2 py-1 rounded">{{ item.time }}</span>
+                            </div>
+                            <h4 class="text-white font-semibold text-lg">{{ item.subject }}</h4>
+                            {% if item.room %}
+                            <p class="text-gray-400 text-sm mt-1">📍 Кабинет {{ item.room }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="flex space-x-2 opacity-0 group-hover:opacity-100 transition duration-200">
+                            <button class="edit-schedule-btn bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded transition duration-200" data-id="{{ item.id }}" title="Редактировать">
+                                ✏️
+                            </button>
+                            <button class="delete-schedule-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded transition duration-200" data-id="{{ item.id }}" title="Удалить">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-gray-400">
+                    <span class="text-4xl mb-2 block">📭</span>
+                    <p>Расписание пока пустое</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Управление домашними заданиями -->
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-purple-500">
+        <div class="flex items-center mb-6">
+            <div class="bg-purple-500 rounded-lg p-2 mr-3">
+                <span class="text-xl">📝</span>
+            </div>
+            <h2 class="text-2xl font-bold text-purple-300">Управление домашними заданиями</h2>
+        </div>
+        
+        <!-- Форма добавления ДЗ -->
+        <div class="mb-6 p-4 bg-gray-700 rounded-lg border border-gray-600">
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">➕</span> Добавить задание
+            </h3>
+            <form id="add-homework-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Предмет</label>
+                    <input type="text" name="subject" placeholder="Математика" required 
+                           class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition duration-200">
+                </div>
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Описание задания</label>
+                    <textarea name="description" rows="3" required 
+                              class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition duration-200"
+                              placeholder="Подробное описание домашнего задания..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Дата выдачи</label>
+                        <input type="date" name="issue_date" required 
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition duration-200">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Срок сдачи</label>
+                        <input type="date" name="due_date" required 
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition duration-200">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105 shadow-lg">
+                    📝 Добавить задание
+                </button>
+            </form>
+        </div>
+        
+        <!-- Список ДЗ -->
+        <div>
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">📚</span> Текущие задания
+                <span class="ml-2 bg-purple-500 text-white text-sm px-2 py-1 rounded-full">{{ homework|length }}</span>
+            </h3>
+            <div id="homework-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                {% for item in homework %}
+                <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 hover:border-purple-500 transition duration-200 group" data-id="{{ item.id }}">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <span class="bg-purple-500 text-white text-sm px-2 py-1 rounded mr-2">{{ item.subject }}</span>
+                                <span class="text-gray-400 text-sm">
+                                    📅 Выдано: {{ item.issue_date.strftime('%d.%m.%Y') }} | ⏰ Сдать до: {{ item.due_date.strftime('%d.%m.%Y') }}
+                                </span>
+                            </div>
+                            <p class="text-gray-300">{{ item.description }}</p>
+                        </div>
+                        <div class="flex space-x-2 opacity-0 group-hover:opacity-100 transition duration-200">
+                            <button class="edit-homework-btn bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded transition duration-200" data-id="{{ item.id }}" title="Редактировать">
+                                ✏️
+                            </button>
+                            <button class="delete-homework-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded transition duration-200" data-id="{{ item.id }}" title="Удалить">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-gray-400">
+                    <span class="text-4xl mb-2 block">📭</span>
+                    <p>Домашних заданий пока нет</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Управление объявлениями -->
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-blue-500">
+        <div class="flex items-center mb-6">
+            <div class="bg-blue-500 rounded-lg p-2 mr-3">
+                <span class="text-xl">📢</span>
+            </div>
+            <h2 class="text-2xl font-bold text-blue-300">Управление объявлениями</h2>
+        </div>
+        
+        <!-- Форма добавления объявления -->
+        <div class="mb-6 p-4 bg-gray-700 rounded-lg border border-gray-600">
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">➕</span> Добавить объявление
+            </h3>
+            <form id="add-announcement-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Заголовок</label>
+                    <input type="text" name="title" required 
+                           class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-white transition duration-200"
+                           placeholder="Заголовок объявления">
+                </div>
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Текст объявления</label>
+                    <textarea name="content" rows="3" required 
+                              class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-white transition duration-200"
+                              placeholder="Текст объявления..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Автор</label>
+                        <input type="text" name="author" required 
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-white transition duration-200"
+                               placeholder="Ваше имя">
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <label class="flex items-center cursor-pointer">
+                            <div class="relative">
+                                <input type="checkbox" id="important" name="important" class="sr-only">
+                                <div class="block bg-gray-600 w-14 h-8 rounded-full"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition transform duration-200"></div>
+                            </div>
+                            <div class="ml-3 text-gray-300 font-medium">Важное объявление</div>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105 shadow-lg">
+                    📢 Добавить объявление
+                </button>
+            </form>
+        </div>
+        
+        <!-- Список объявлений -->
+        <div>
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">📋</span> Текущие объявления
+                <span class="ml-2 bg-blue-500 text-white text-sm px-2 py-1 rounded-full">{{ announcements|length }}</span>
+            </h3>
+            <div id="announcements-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                {% for item in announcements %}
+                <div class="bg-gray-700 p-4 rounded-lg border {% if item.important %}border-red-500 bg-red-900/20{% else %}border-blue-500{% endif %} hover:border-blue-400 transition duration-200 group" data-id="{{ item.id }}">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                {% if item.important %}
+                                <span class="bg-red-600 text-white text-sm px-2 py-1 rounded mr-2 flex items-center">
+                                    ⚠️ ВАЖНО
+                                </span>
+                                {% endif %}
+                                <h4 class="text-white font-semibold text-lg">{{ item.title }}</h4>
+                            </div>
+                            <p class="text-gray-300 mb-2">{{ item.content }}</p>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-cyan-400">👤 {{ item.author }}</span>
+                                <span class="text-gray-400">📅 {{ item.created_date.strftime('%d.%m.%Y %H:%M') }}</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 opacity-0 group-hover:opacity-100 transition duration-200">
+                            <button class="edit-announcement-btn bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded transition duration-200" data-id="{{ item.id }}" title="Редактировать">
+                                ✏️
+                            </button>
+                            <button class="delete-announcement-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded transition duration-200" data-id="{{ item.id }}" title="Удалить">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-gray-400">
+                    <span class="text-4xl mb-2 block">📭</span>
+                    <p>Объявлений пока нет</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Управление пользователями -->
+    <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-green-500">
+        <div class="flex items-center mb-6">
+            <div class="bg-green-500 rounded-lg p-2 mr-3">
+                <span class="text-xl">👥</span>
+            </div>
+            <h2 class="text-2xl font-bold text-green-300">Управление пользователями</h2>
+        </div>
+        
+        <!-- Форма добавления пользователя -->
+        <div class="mb-6 p-4 bg-gray-700 rounded-lg border border-gray-600">
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                <span class="mr-2">➕</span> Добавить пользователя
+            </h3>
+            <form id="add-user-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">ФИО</label>
+                        <input type="text" name="full_name" required 
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200"
+                               placeholder="Иванов Иван Иванович">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Логин</label>
+                        <input type="text" name="username" required 
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200"
+                               placeholder="Уникальный логин">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Роль</label>
+                        <select name="role" required class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200">
+                            <option value="student">👨‍🎓 Ученик</option>
+                            <option value="teacher">👩‍🏫 Учитель</option>
+                            <option value="admin">👑 Администратор</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Класс</label>
+                        <input type="text" name="class_group" value="7Г"
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Email</label>
+                        <input type="email" name="email"
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200"
+                               placeholder="example@school.ru">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-2 font-medium">Телефон</label>
+                        <input type="tel" name="phone"
+                               class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200"
+                               placeholder="+375001234567">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-300 text-sm mb-2 font-medium">Пароль</label>
+                    <input type="password" name="password" required 
+                           class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 text-white transition duration-200"
+                           placeholder="Пароль для входа">
+                </div>
+                
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105 shadow-lg">
+                    👥 Добавить пользователя
+                </button>
+            </form>
+        </div>
+        
+        <!-- Список пользователей -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Ученики -->
+            <div>
+                <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                    <span class="mr-2">👨‍🎓</span> Ученики
+                    <span class="ml-2 bg-green-500 text-white text-sm px-2 py-1 rounded-full">{{ students|length }}</span>
+                </h3>
+                <div id="students-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                    {% for student in students %}
+                    <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 hover:border-green-500 transition duration-200 group" data-id="{{ student.id }}">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="bg-green-500 rounded-full p-2 mr-3">
+                                    <span class="text-white">👨‍🎓</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">{{ student.full_name }}</h4>
+                                    <p class="text-gray-400 text-sm">Логин: {{ student.username }}</p>
+                                    {% if student.email %}
+                                    <p class="text-gray-400 text-sm">📧 {{ student.email }}</p>
+                                    {% endif %}
+                                    {% if student.phone %}
+                                    <p class="text-gray-400 text-sm">📞 {{ student.phone }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="flex space-x-2 opacity-0 group-hover:opacity-100 transition duration-200">
+                                <button class="edit-user-btn bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded transition duration-200" data-id="{{ student.id }}" title="Редактировать">
+                                    ✏️
+                                </button>
+                                <button class="delete-user-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded transition duration-200" data-id="{{ student.id }}" title="Удалить">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-8 text-gray-400">
+                        <span class="text-4xl mb-2 block">📭</span>
+                        <p>Ученики не добавлены</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Учителя и администраторы -->
+            <div>
+                <h3 class="text-lg font-bold mb-4 text-white flex items-center">
+                    <span class="mr-2">👩‍🏫</span> Преподаватели
+                    <span class="ml-2 bg-yellow-500 text-white text-sm px-2 py-1 rounded-full">{{ teachers|length }}</span>
+                </h3>
+                <div id="teachers-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                    {% for teacher in teachers %}
+                    <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 hover:border-yellow-500 transition duration-200 group" data-id="{{ teacher.id }}">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="{% if teacher.role == 'admin' %}bg-purple-500{% else %}bg-yellow-500{% endif %} rounded-full p-2 mr-3">
+                                    <span class="text-white">{% if teacher.role == 'admin' %}👑{% else %}👩‍🏫{% endif %}</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">{{ teacher.full_name }}</h4>
+                                    <p class="text-gray-400 text-sm">
+                                        {% if teacher.role == 'admin' %}👑 Администратор{% else %}👩‍🏫 Учитель{% endif %}
+                                    </p>
+                                    <p class="text-gray-400 text-sm">Логин: {{ teacher.username }}</p>
+                                    {% if teacher.email %}
+                                    <p class="text-gray-400 text-sm">📧 {{ teacher.email }}</p>
+                                    {% endif %}
+                                    {% if teacher.phone %}
+                                    <p class="text-gray-400 text-sm">📞 {{ teacher.phone }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="flex space-x-2 opacity-0 group-hover:opacity-100 transition duration-200">
+                                <button class="edit-user-btn bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded transition duration-200" data-id="{{ teacher.id }}" title="Редактировать">
+                                    ✏️
+                                </button>
+                                {% if teacher.id != session.user_id %}
+                                <button class="delete-user-btn bg-red-500 hover:bg-red-600 text-white p-2 rounded transition duration-200" data-id="{{ teacher.id }}" title="Удалить">
+                                    🗑️
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-8 text-gray-400">
+                        <span class="text-4xl mb-2 block">📭</span>
+                        <p>Преподаватели не добавлены</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для редактирования -->
+<div id="edit-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-gray-800 rounded-xl p-6 w-full max-w-md border-t-4 border-yellow-500 shadow-2xl">
+        <div class="flex items-center mb-4">
+            <div class="bg-yellow-500 rounded-lg p-2 mr-3">
+                <span class="text-xl">✏️</span>
+            </div>
+            <h3 class="text-xl font-bold text-yellow-300" id="modal-title">Редактирование</h3>
+        </div>
+        <form id="edit-form" class="space-y-4">
+            <div id="modal-content">
+                <!-- Контент формы будет добавлен динамически -->
+            </div>
+            <div class="flex justify-end space-x-3 mt-6">
+                <button type="button" id="cancel-edit" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                    Отмена
+                </button>
+                <button type="submit" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                    💾 Сохранить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Стили для переключателя -->
+<style>
+    input:checked ~ .dot {
+        transform: translateX(100%);
+        background-color: #3b82f6;
+    }
+    
+    input:checked ~ .block {
+        background-color: #3b82f6;
+    }
+</style>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

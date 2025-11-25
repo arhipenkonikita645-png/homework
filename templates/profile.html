@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Мой профиль - 7Г Класс{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-cyan-400 mb-2">Мой профиль</h1>
+        <p class="text-gray-300">Управление вашими личными данными</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Информация о профиле -->
+        <div class="lg:col-span-2">
+            <div class="bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-cyan-500">
+                <h2 class="text-2xl font-bold mb-6 text-cyan-300">Личная информация</h2>
+                
+                <form id="profile-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2 font-medium">ФИО</label>
+                            <input type="text" id="full_name" name="full_name" value="{{ user.full_name }}" 
+                                   class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-cyan-500 text-white transition duration-200"
+                                   required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2 font-medium">Логин</label>
+                            <input type="text" value="{{ user.username }}" 
+                                   class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg text-gray-400 cursor-not-allowed"
+                                   disabled>
+                            <p class="text-gray-500 text-sm mt-1">Логин нельзя изменить</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2 font-medium">Email</label>
+                            <input type="email" id="email" name="email" value="{{ user.email or '' }}" 
+                                   class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-cyan-500 text-white transition duration-200"
+                                   placeholder="example@school.ru">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2 font-medium">Телефон</label>
+                            <input type="tel" id="phone" name="phone" value="{{ user.phone or '' }}" 
+                                   class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-cyan-500 text-white transition duration-200"
+                                   placeholder="+375001234567">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2 font-medium">Роль</label>
+                            <input type="text" value="{% if user.role == 'admin' %}Администратор{% elif user.role == 'teacher' %}Учитель{% else %}Ученик{% endif %}" 
+                                   class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg text-gray-400 cursor-not-allowed"
+                                   disabled>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-2 font-medium">Класс</label>
+                            <input type="text" value="{{ user.class_group or '7Г' }}" 
+                                   class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg text-gray-400 cursor-not-allowed"
+                                   disabled>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-600 pt-6">
+                        <h3 class="text-lg font-bold mb-4 text-cyan-300">Смена пароля</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-300 text-sm mb-2 font-medium">Новый пароль</label>
+                                <input type="password" id="password" name="password" 
+                                       class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-cyan-500 text-white transition duration-200"
+                                       placeholder="Оставьте пустым, если не хотите менять">
+                            </div>
+                            <p class="text-gray-500 text-sm">Пароль должен содержать не менее 6 символов</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4 pt-4">
+                        <button type="submit" 
+                                class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 transform hover:scale-105">
+                            💾 Сохранить изменения
+                        </button>
+                        <a href="/student" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
+                            ← Назад
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Боковая панель -->
+        <div class="space-y-6">
+            <!-- Статус профиля -->
+            <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-purple-500">
+                <h3 class="text-xl font-bold mb-4 text-purple-300">Статус профиля</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-gray-300">Статус:</span>
+                        <span class="{% if user.role in ['admin', 'teacher'] %}text-yellow-400{% else %}text-green-400{% endif %} font-bold">
+                            {% if user.role == 'admin' %}
+                            👑 Администратор
+                            {% elif user.role == 'teacher' %}
+                            👩‍🏫 Учитель
+                            {% else %}
+                            👨‍🎓 Ученик
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-300">Аккаунт создан:</span>
+                        <span class="text-gray-400">Активен</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-300">Последнее обновление:</span>
+                        <span class="text-gray-400">Сегодня</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-green-500">
+                <h3 class="text-xl font-bold mb-4 text-green-300">Быстрые действия</h3>
+                <div class="space-y-3">
+                    <a href="/student" class="block w-full bg-gray-700 hover:bg-gray-600 text-white text-center py-2 px-4 rounded transition duration-200">
+                        📊 Личный кабинет
+                    </a>
+                    {% if user.role in ['admin', 'teacher'] %}
+                    <a href="/admin" class="block w-full bg-yellow-600 hover:bg-yellow-700 text-white text-center py-2 px-4 rounded transition duration-200">
+                        ⚙️ Админ-панель
+                    </a>
+                    {% endif %}
+                    <a href="/logout" class="block w-full bg-red-600 hover:bg-red-700 text-white text-center py-2 px-4 rounded transition duration-200">
+                        🚪 Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно успеха -->
+<div id="success-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center hidden z-50">
+    <div class="bg-gray-800 rounded-xl p-6 w-full max-w-md border-t-4 border-green-500">
+        <div class="text-center">
+            <div class="text-4xl mb-4">✅</div>
+            <h3 class="text-xl font-bold text-green-400 mb-2">Успех!</h3>
+            <p class="text-gray-300 mb-4" id="success-message">Профиль успешно обновлен</p>
+            <button onclick="closeSuccessModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition duration-200">
+                Понятно
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('profile-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = {
+        full_name: formData.get('full_name'),
+        email: formData.get('email'),
+        phone: formData.get('phone')
+    };
+    
+    const password = formData.get('password');
+    if (password) {
+        if (password.length < 6) {
+            alert('❌ Пароль должен содержать не менее 6 символов');
+            return;
+        }
+        data.password = password;
+    }
+    
+    try {
+        const response = await fetch('/api/profile', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            showSuccess('✅ Профиль успешно обновлен!');
+            // Обновляем имя в навигации
+            const navElements = document.querySelectorAll('[data-user-name]');
+            navElements.forEach(el => {
+                el.textContent = result.user.full_name;
+            });
+        } else {
+            throw new Error(result.error || 'Ошибка при обновлении профиля');
+        }
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('❌ Ошибка при обновлении профиля: ' + error.message);
+    }
+});
+
+function showSuccess(message) {
+    const modal = document.getElementById('success-modal');
+    const messageEl = document.getElementById('success-message');
+    if (modal && messageEl) {
+        messageEl.textContent = message;
+        modal.classList.remove('hidden');
+    }
+}
+
+function closeSuccessModal() {
+    const modal = document.getElementById('success-modal');
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+}
+</script>
+{% endblock %}

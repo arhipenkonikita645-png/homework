@@ -1,0 +1,58 @@
+/* Импорт шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Подключение Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Кастомные стили */
+@layer components {
+    .nav-link {
+        @apply text-gray-300 hover:text-cyan-400 transition duration-200 font-medium;
+    }
+    
+    .subject-card {
+        @apply bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg p-4 shadow-lg border border-gray-700 hover:border-cyan-500 transition duration-300;
+    }
+    
+    .homework-card {
+        @apply bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-5 shadow-lg border border-gray-700 hover:border-purple-500 transition duration-300;
+    }
+    
+    .schedule-day {
+        @apply bg-gray-800 rounded-lg p-4 shadow border border-gray-700;
+    }
+    
+    .lesson-item {
+        @apply flex justify-between items-center py-3 px-4 bg-gray-700 rounded-lg mb-2 hover:bg-gray-600 transition duration-200;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Стили для скроллбара */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "7g-class-portal",
+  "version": "1.0.0",
+  "description": "Web portal for 7G class with schedule and homework management",
+  "scripts": {
+    "build-css": "tailwindcss -i ./static/css/style.css -o ./static/css/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.0"
+  }
+}
